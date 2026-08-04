@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Portland, CT — Weekend Plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --stone: #EAE6DC;
+    --stone-dark: #DCD6C8;
+    --ink: #23281F;
+    --ink-soft: #4A4E42;
+    --river: #1E5A5E;
+    --river-deep: #133D40;
+    --rust: #B1552B;
+    --rust-soft: #D9C7A8;
+    --card: #F5F2EA;
+    --line: #C9C2AE;
+    --gold: #A67C2E;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:
+      radial-gradient(ellipse at top left, rgba(30,90,94,0.06), transparent 55%),
+      var(--stone);
+    color:var(--ink);
+    font-family:'Spectral', serif;
+    padding:48px 24px 80px;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:980px;margin:0 auto;}
+
+  /* header */
+  header{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    gap:24px;
+    border-bottom:2px solid var(--ink);
+    padding-bottom:22px;
+    margin-bottom:8px;
+    flex-wrap:wrap;
+  }
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--river-deep);
+    margin:0 0 10px;
+  }
+  h1{
+    font-family:'Fraunces', serif;
+    font-optical-sizing:auto;
+    font-weight:600;
+    font-size:clamp(34px,5vw,54px);
+    line-height:1.02;
+    margin:0;
+    letter-spacing:-0.01em;
+  }
+  h1 em{
+    font-style:italic;
+    font-weight:400;
+    color:var(--river);
+  }
+  .header-meta{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    color:var(--ink-soft);
+    text-align:right;
+    line-height:1.6;
+  }
+  .header-meta span{display:block;}
+
+  /* stamp */
+  .stamp{
+    position:relative;
+    width:104px;height:104px;
+    border:2px solid var(--rust);
+    border-radius:50%;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    color:var(--rust);
+    font-family:'IBM Plex Mono', monospace;
+    text-transform:uppercase;
+    transform:rotate(-8deg);
+    flex-shrink:0;
+    margin-left:8px;
+  }
+  .stamp::before{
+    content:"";
+    position:absolute;
+    inset:6px;
+    border:1px dashed var(--rust);
+    border-radius:50%;
+  }
+  .stamp .temp{font-family:'Fraunces', serif; font-size:26px; font-weight:700; line-height:1;}
+  .stamp .lbl{font-size:8px; letter-spacing:0.1em; margin-top:2px;}
+  .stamp .sub{font-size:8px; letter-spacing:0.05em; margin-top:3px; opacity:0.85;}
+
+  /* section headers */
+  .section{margin-top:56px;}
+  .section-head{
+    display:flex;
+    align-items:baseline;
+    gap:14px;
+    margin-bottom:22px;
+  }
+  .section-num{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    color:var(--river);
+    border:1px solid var(--river);
+    border-radius:20px;
+    padding:3px 10px;
+  }
+  .section-head h2{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:26px;
+    margin:0;
+  }
+  .section-sub{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    color:var(--ink-soft);
+    margin-left:auto;
+    text-align:right;
+  }
+
+  /* cards grid */
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:16px;
+  }
+  .grid.two{grid-template-columns:repeat(2,1fr);}
+  @media (max-width:760px){
+    .grid, .grid.two{grid-template-columns:1fr;}
+    .header-meta{text-align:left;}
+    header{flex-direction:column;align-items:flex-start;}
+  }
+
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:2px;
+    padding:20px 20px 18px;
+    position:relative;
+    transition:transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .card:hover{
+    transform:translateY(-2px);
+    box-shadow:0 8px 20px -12px rgba(20,30,25,0.35);
+  }
+  .card .tag{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--river);
+    display:block;
+    margin-bottom:10px;
+  }
+  .card .tag.rust{color:var(--rust);}
+  .card h3{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:19px;
+    margin:0 0 8px;
+    line-height:1.2;
+  }
+  .card p{
+    font-size:14px;
+    line-height:1.5;
+    color:var(--ink-soft);
+    margin:0 0 14px;
+  }
+  .card .meta{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    border-top:1px solid var(--line);
+    padding-top:10px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    color:var(--ink-soft);
+  }
+  .card .meta a{
+    color:var(--river-deep);
+    text-decoration:none;
+    border-bottom:1px solid var(--river-deep);
+    padding-bottom:1px;
+  }
+  .card .meta a:hover{color:var(--rust); border-color:var(--rust);}
+  .rating{color:var(--gold); font-weight:600;}
+
+  .note{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11.5px;
+    color:var(--ink-soft);
+    background:var(--rust-soft);
+    border-left:3px solid var(--rust);
+    padding:10px 14px;
+    margin-top:18px;
+    line-height:1.6;
+  }
+
+  footer{
+    margin-top:64px;
+    padding-top:18px;
+    border-top:1px solid var(--line);
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10.5px;
+    color:var(--ink-soft);
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:8px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div>
+      <p class="eyebrow">Middlesex County, Connecticut River Valley</p>
+      <h1>Portland weekend, <em>mapped out</em></h1>
+    </div>
+    <div style="display:flex;align-items:center;gap:20px;">
+      <div class="header-meta">
+        <span>Fri Aug 07 — Sat Aug 08</span>
+        <span>1:00 – 4:00 PM / AM start</span>
+      </div>
+      <div class="stamp">
+        <span class="temp">91°</span>
+        <span class="lbl">Friday High</span>
+        <span class="sub">35% rain</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- FRIDAY SHOPPING -->
+  <section class="section">
+    <div class="section-head">
+      <span class="section-num">01</span>
+      <h2>Friday shopping, 1–4 PM</h2>
+      <span class="section-sub">All open during the window —<br>local shops &amp; boutiques</span>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <span class="tag">In town · Portland</span>
+        <h3>Savvy Swap Consignment</h3>
+        <p>Well-curated consignment clothing right on Main Street. Open 11 AM–6 PM Friday.</p>
+        <div class="meta"><span class="rating">★ 4.7</span><a href="https://maps.google.com/?cid=11511923368174045081" target="_blank">Directions →</a></div>
+      </div>
+      <div class="card">
+        <span class="tag">Gifts</span>
+        <h3>A Pocketful of Posies</h3>
+        <p>~10 min in Middletown. Florals, jewelry, Jellycats, and gift wrap included. Open 11 AM–4 PM Friday.</p>
+        <div class="meta"><span class="rating">★ 4.7</span><a href="https://maps.google.com/?cid=2695099298479852324" target="_blank">Directions →</a></div>
+      </div>
+      <div class="card">
+        <span class="tag rust">Boutique</span>
+        <h3>Red Door Boutique</h3>
+        <p>~10 min in East Hampton. Women's clothing with personal styling help. Open 11 AM–6 PM Friday.</p>
+        <div class="meta"><span class="rating">★ 4.7</span><a href="https://maps.google.com/?cid=1224797049423192880" target="_blank">Directions →</a></div>
+      </div>
+      <div class="card">
+        <span class="tag">Locally made</span>
+        <h3>The Handmade Hub</h3>
+        <p>~10 min in Middletown, under the Main St clocktower shops. All locally made goods. Open 10 AM–5 PM Friday.</p>
+        <div class="meta"><span class="rating">★ 4.8</span><a href="https://maps.google.com/?cid=926201929187012553" target="_blank">Directions →</a></div>
+      </div>
+      <div class="card">
+        <span class="tag">Vintage</span>
+        <h3>Missed Fits</h3>
+        <p>~10 min in Middletown. Vintage clothing, good prices, a friendly owner and shop dog. Open 12–8 PM Friday.</p>
+        <div class="meta"><span class="rating">★ 4.7</span><a href="https://maps.google.com/?cid=6115143634516763476" target="_blank">Directions →</a></div>
+      </div>
+      <div class="card">
+        <span class="tag">Gifts &amp; custom</span>
+        <h3>The Man Cave &amp; She Shed Too!</h3>
+        <p>~10 min in Middletown. Distinctive gifts plus custom engraving, done same-day. Open 10 AM–4 PM Friday.</p>
+        <div class="meta"><span class="rating">★ 5.0</span><a href="https://maps.google.com/?cid=17825465500123645180" target="_blank">Directions →</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FRIDAY -->
+  <section class="section">
+    <div class="section-head">
+      <span class="section-num">02</span>
+      <h2>Friday afternoon, 1–4 PM</h2>
+      <span class="section-sub">It's going to run hot —<br>lean toward water or A/C</span>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <span class="tag">Water · Trails</span>
+        <h3>Wadsworth Falls State Park</h3>
+        <p>Waterfall, a designated swimming area, and easy-to-moderate trails through the woods. The natural pick for beating a 90° afternoon.</p>
+        <div class="meta"><span>Middlefield, CT</span><a href="https://maps.google.com/?q=Wadsworth+Falls+State+Park+Middlefield+CT" target="_blank">Directions →</a></div>
+      </div>
+      <div class="card">
+        <span class="tag rust">Adventure</span>
+        <h3>Brownstone Exploration &amp; Discovery Park</h3>
+        <p>A flooded 19th-century quarry turned adventure park — cliff jumping, zip lines, water trampolines. Big energy if you want to get properly wet.</p>
+        <div class="meta"><span>Portland, CT</span><a href="https://maps.google.com/?q=Brownstone+Exploration+Discovery+Park+Portland+CT" target="_blank">Directions →</a></div>
+      </div>
+      <div class="card">
+        <span class="tag">Indoor · A/C</span>
+        <h3>Back Again Board Game Cafe</h3>
+        <p>Laid-back, air-conditioned, and family-friendly. The backup plan if the 35% rain chance actually shows up.</p>
+        <div class="meta"><span>Portland, CT</span><a href="https://maps.google.com/?q=Back+Again+Board+Game+Cafe+Portland+CT" target="_blank">Directions →</a></div>
+      </div>
+      <div class="card">
+        <span class="tag">Riverside · Shady</span>
+        <h3>Riverfront Park</h3>
+        <p>Pavilion, picnic tables, and an easy walking trail right along the Connecticut River. Keep an eye out for the resident bald eagles.</p>
+        <div class="meta"><span class="rating">★ 4.7</span><a href="https://maps.google.com/?cid=15619528198888978515" target="_blank">Directions →</a></div>
+      </div>
+      <div class="card">
+        <span class="tag">Water · Trails</span>
+        <h3>Chatfield Hollow State Park</h3>
+        <p>~30 min in Killingworth. A beach, a lake for fishing and cooling off, and 18 miles of varied, shaded trails — including a covered bridge.</p>
+        <div class="meta"><span class="rating">★ 4.8</span><a href="https://maps.google.com/?q=Chatfield+Hollow+State+Park+Killingworth+CT" target="_blank">Directions →</a></div>
+      </div>
+      <div class="card">
+        <span class="tag rust">Splash Pad</span>
+        <h3>Portland Recreational Complex</h3>
+        <p>A modern town park with a splash pad, playground, and shaded walking loop — the low-effort, close-to-home option.</p>
+        <div class="meta"><span class="rating">★ 4.8</span><a href="https://maps.google.com/?q=Portland+Recreational+Complex+Portland+CT" target="_blank">Directions →</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SATURDAY BREAKFAST -->
+  <section class="section">
+    <div class="section-head">
+      <span class="section-num">03</span>
+      <h2>Saturday breakfast</h2>
+      <span class="section-sub">Ratings via Google</span>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <span class="tag">Local favorite</span>
+        <h3>Sarah's on Main</h3>
+        <p>Big portions, crispy home fries, specialty omelets and Benedicts. The one locals rave about most.</p>
+        <div class="meta"><span class="rating">★ 4.8</span><a href="https://maps.google.com/?cid=1512987304710676621" target="_blank">Open 7–1:30 →</a></div>
+      </div>
+      <div class="card">
+        <span class="tag">No-frills · Cheap</span>
+        <h3>Eggs Up Restaurant</h3>
+        <p>Classic small-town diner, opens at 5 AM. Gets busy — worth an early arrival on weekends.</p>
+        <div class="meta"><span class="rating">★ 4.6</span><a href="https://maps.google.com/?cid=10442422036430430845" target="_blank">Open 5–1 →</a></div>
+      </div>
+      <div class="card">
+        <span class="tag">Worth the drive</span>
+        <h3>Two Brothers Cafe</h3>
+        <p>~10 min in East Hampton. Steak tips &amp; eggs, avocado toast, chili eggs Benedict — consistently the top pick in the area.</p>
+        <div class="meta"><span class="rating">★ 4.7</span><a href="https://maps.google.com/?q=Two+Brothers+Cafe+East+Hampton+CT" target="_blank">Directions →</a></div>
+      </div>
+      <div class="card">
+        <span class="tag">Big menu · Late</span>
+        <h3>Athenian Diner II</h3>
+        <p>~10 min in Middletown. Classic diner sprawl of a menu, generous portions, reasonable prices — open 7 AM to midnight.</p>
+        <div class="meta"><span class="rating">★ 4.3</span><a href="https://maps.google.com/?cid=1631472967566927259" target="_blank">Directions →</a></div>
+      </div>
+      <div class="card">
+        <span class="tag">Mom &amp; pop</span>
+        <h3>Rise and Shine Cafe</h3>
+        <p>~10 min in Middletown. Local, unpretentious, good coffee, and a loyal following — closes at noon Saturday, so get there early.</p>
+        <div class="meta"><span class="rating">★ 4.5</span><a href="https://maps.google.com/?cid=7386258747326070470" target="_blank">Directions →</a></div>
+      </div>
+      <div class="card">
+        <span class="tag rust">Classic diner</span>
+        <h3>Cromwell Diner</h3>
+        <p>~15 min. Old-school diner atmosphere, Lavazza coffee, and hash browns people specifically drive back for.</p>
+        <div class="meta"><span class="rating">★ 4.2</span><a href="https://maps.google.com/?cid=6633193798025919585" target="_blank">Directions →</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SATURDAY BOOKSTORES -->
+  <section class="section">
+    <div class="section-head">
+      <span class="section-num">04</span>
+      <h2>Saturday bookstores</h2>
+      <span class="section-sub">Roughly ordered by distance</span>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <span class="tag">~20 min · Glastonbury</span>
+        <h3>River Bend Bookshop</h3>
+        <p>Cozy indie shop with a strong new-release mix and a genuinely helpful staff. Opens 10 AM Saturday. Easiest add-on to breakfast.</p>
+        <div class="meta"><span class="rating">★ 4.8</span><a href="https://maps.google.com/?cid=3181227889188584059" target="_blank">Directions →</a></div>
+      </div>
+      <div class="card">
+        <span class="tag">~10 min · Middletown</span>
+        <h3>Wesleyan RJ Julia Bookstore</h3>
+        <p>Large, well-curated selection with a cafe and cozy nooks to sit and browse. Staff picks are called out with handwritten notes.</p>
+        <div class="meta"><span class="rating">★ 4.6</span><a href="https://maps.google.com/?cid=14682312494978498412" target="_blank">Directions →</a></div>
+      </div>
+      <div class="card">
+        <span class="tag rust">~10 min · Used &amp; cheap</span>
+        <h3>Ädelbooks &amp; More</h3>
+        <p>Small used bookstore in Middletown with a big, well-organized selection and very friendly prices. Closes early Saturday at 3 PM.</p>
+        <div class="meta"><span class="rating">★ 5.0</span><a href="https://maps.google.com/?cid=6389965128063418979" target="_blank">Directions →</a></div>
+      </div>
+      <div class="card">
+        <span class="tag">~45 min · Niantic</span>
+        <h3>The Book Barn</h3>
+        <p>Sprawling used-book compound across several buildings and yards — plus resident goats. Worth making the whole afternoon of it.</p>
+        <div class="meta"><span class="rating">★ 4.8</span><a href="https://maps.google.com/?q=The+Book+Barn+Niantic+CT" target="_blank">Directions →</a></div>
+      </div>
+      <div class="card">
+        <span class="tag">~40 min · Chester</span>
+        <h3>Montgomery &amp; Taggert Bookshop</h3>
+        <p>A tiny, beloved romance-focused bookshop on the river in Chester. Small but curated selection — they'll order what they don't stock.</p>
+        <div class="meta"><span class="rating">★ 5.0</span><a href="https://maps.google.com/?cid=8630198779412973909" target="_blank">Directions →</a></div>
+      </div>
+      <div class="card">
+        <span class="tag">~1 hr+ · Washington Depot</span>
+        <h3>Hickory Stick Book Shop</h3>
+        <p>A real detour, but a beloved indie with a Gilmore Girls corner and a strong all-around selection — worth it if you're making a day trip.</p>
+        <div class="meta"><span class="rating">★ 4.8</span><a href="https://maps.google.com/?cid=6737843018693957748" target="_blank">Directions →</a></div>
+      </div>
+    </div>
+  </section>
+
+
+
+  <footer>
+    <span>Portland, CT · weekend plan</span>
+    <span>Weather &amp; places current as of Aug 03, 2026</span>
+  </footer>
+
+</div>
+</body>
+</html>
